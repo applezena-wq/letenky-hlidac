@@ -1,0 +1,451 @@
+{
+ "MLE": {
+  "search_metadata": {
+   "google_flights_url": "https://www.google.com/travel/flights?q=business+to+MLE"
+  },
+  "price_insights": {
+   "lowest_price": 0,
+   "price_level": "low",
+   "typical_price_range": [
+    60000,
+    90000
+   ]
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "PRG",
+       "name": "PRG",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "DOH",
+       "name": "DOH",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 340,
+      "airline": "Qatar Airways",
+      "flight_number": "QR 290",
+      "travel_class": "Business"
+     },
+     {
+      "departure_airport": {
+       "id": "DOH",
+       "name": "DOH",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "MLE",
+       "name": "MLE",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 280,
+      "airline": "Qatar Airways",
+      "flight_number": "QR 672",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [
+     {
+      "id": "DOH",
+      "name": "DOH",
+      "duration": 120
+     }
+    ],
+    "total_duration": 740,
+    "price": 38900,
+    "type": "Round trip"
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "PRG",
+       "name": "PRG",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "DXB",
+       "name": "DXB",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 350,
+      "airline": "Emirates",
+      "flight_number": "EK 140",
+      "travel_class": "Business"
+     },
+     {
+      "departure_airport": {
+       "id": "DXB",
+       "name": "DXB",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "MLE",
+       "name": "MLE",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 270,
+      "airline": "Emirates",
+      "flight_number": "EK 652",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [
+     {
+      "id": "DXB",
+      "name": "DXB",
+      "duration": 120
+     }
+    ],
+    "total_duration": 740,
+    "price": 45500,
+    "type": "Round trip"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "MUC",
+       "name": "MUC",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "DOH",
+       "name": "DOH",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 330,
+      "airline": "Qatar Airways",
+      "flight_number": "QR 58",
+      "travel_class": "Business"
+     },
+     {
+      "departure_airport": {
+       "id": "DOH",
+       "name": "DOH",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "MLE",
+       "name": "MLE",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 280,
+      "airline": "Qatar Airways",
+      "flight_number": "QR 672",
+      "travel_class": "Economy"
+     }
+    ],
+    "layovers": [
+     {
+      "id": "DOH",
+      "name": "DOH",
+      "duration": 120
+     }
+    ],
+    "total_duration": 730,
+    "price": 31000,
+    "type": "Round trip"
+   }
+  ]
+ },
+ "SIN": {
+  "search_metadata": {
+   "google_flights_url": "https://www.google.com/travel/flights?q=business+to+SIN"
+  },
+  "price_insights": {
+   "lowest_price": 0,
+   "price_level": "low",
+   "typical_price_range": [
+    60000,
+    90000
+   ]
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "MUC",
+       "name": "MUC",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "SIN",
+       "name": "SIN",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 740,
+      "airline": "Singapore Airlines",
+      "flight_number": "SQ 327",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [],
+    "total_duration": 740,
+    "price": 36400,
+    "type": "Round trip"
+   }
+  ],
+  "other_flights": []
+ },
+ "DXB": {
+  "search_metadata": {
+   "google_flights_url": "https://www.google.com/travel/flights?q=business+to+DXB"
+  },
+  "price_insights": {
+   "lowest_price": 0,
+   "price_level": "low",
+   "typical_price_range": [
+    60000,
+    90000
+   ]
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "PRG",
+       "name": "PRG",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "DXB",
+       "name": "DXB",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 350,
+      "airline": "Emirates",
+      "flight_number": "EK 140",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [],
+    "total_duration": 350,
+    "price": 29900,
+    "type": "Round trip"
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "LEJ",
+       "name": "LEJ",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "FRA",
+       "name": "FRA",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 60,
+      "airline": "Lufthansa",
+      "flight_number": "LH 155",
+      "travel_class": "Business"
+     },
+     {
+      "departure_airport": {
+       "id": "FRA",
+       "name": "FRA",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "DXB",
+       "name": "DXB",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 380,
+      "airline": "Emirates",
+      "flight_number": "EK 46",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [
+     {
+      "id": "FRA",
+      "name": "FRA",
+      "duration": 120
+     }
+    ],
+    "total_duration": 560,
+    "price": 33000,
+    "type": "Round trip"
+   }
+  ]
+ },
+ "BKK": {
+  "search_metadata": {
+   "google_flights_url": "https://www.google.com/travel/flights?q=business+to+BKK"
+  },
+  "price_insights": {
+   "lowest_price": 0,
+   "price_level": "low",
+   "typical_price_range": [
+    60000,
+    90000
+   ]
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "FRA",
+       "name": "FRA",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "AUH",
+       "name": "AUH",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 380,
+      "airline": "Etihad",
+      "flight_number": "EY 2",
+      "travel_class": "Business"
+     },
+     {
+      "departure_airport": {
+       "id": "AUH",
+       "name": "AUH",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "BKK",
+       "name": "BKK",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 370,
+      "airline": "Etihad",
+      "flight_number": "EY 400",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [
+     {
+      "id": "AUH",
+      "name": "AUH",
+      "duration": 120
+     }
+    ],
+    "total_duration": 870,
+    "price": 34200,
+    "type": "Round trip"
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "FRA",
+       "name": "FRA",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "BKK",
+       "name": "BKK",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 640,
+      "airline": "Thai Airways",
+      "flight_number": "TG 921",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [],
+    "total_duration": 640,
+    "price": 30000,
+    "type": "Round trip"
+   }
+  ]
+ },
+ "AUH": {
+  "search_metadata": {
+   "google_flights_url": "https://www.google.com/travel/flights?q=business+to+AUH"
+  },
+  "price_insights": {
+   "lowest_price": 0,
+   "price_level": "low",
+   "typical_price_range": [
+    60000,
+    90000
+   ]
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "MUC",
+       "name": "MUC",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "AUH",
+       "name": "AUH",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 280,
+      "airline": "Etihad",
+      "flight_number": "EY 6",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [],
+    "total_duration": 280,
+    "price": 27400,
+    "type": "Round trip"
+   }
+  ],
+  "other_flights": []
+ },
+ "JFK": {
+  "search_metadata": {
+   "google_flights_url": "https://www.google.com/travel/flights?q=business+to+JFK"
+  },
+  "price_insights": {
+   "lowest_price": 0,
+   "price_level": "low",
+   "typical_price_range": [
+    60000,
+    90000
+   ]
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "id": "FRA",
+       "name": "FRA",
+       "time": "2026-12-17 10:00"
+      },
+      "arrival_airport": {
+       "id": "JFK",
+       "name": "JFK",
+       "time": "2026-12-17 18:00"
+      },
+      "duration": 530,
+      "airline": "Lufthansa",
+      "flight_number": "LH 400",
+      "travel_class": "Business"
+     }
+    ],
+    "layovers": [],
+    "total_duration": 530,
+    "price": 39500,
+    "type": "Round trip"
+   }
+  ],
+  "other_flights": []
+ }
+}

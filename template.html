@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business letenky – aktuální akce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and premium, travel
+   IDEA a stack of business-class boarding passes, sorted cheapest first
+   PICTURE the live list of passes with route codes large, price bar against the 40 000 Kč limit
+   COLOUR white ground, ink #0d1220, deep lagoon #004e64 band, coral #ff5a3c accent for best price
+   TYPE Barlow Condensed for airport codes and prices + Inter
+   LAYOUT lagoon band with title and filters, passes grid below; phone: title, passes, filters folded */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1014);--ink:light-dark(#0d1220,#e9eef2);--mut:light-dark(#5a6472,#93a1ad);--line:light-dark(#e2e6eb,#22303a);--card:light-dark(#ffffff,#101a21);--lag:light-dark(#004e64,#003646);--lag2:light-dark(#e6f3f6,#0f2630);--acc:#ff5a3c;--ok:light-dark(#00806a,#3fd1b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--lag);color:#fff}
+h1{font:700 clamp(32px,5vw,52px)/1.05 "Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0 0 22px;max-width:62ch;color:#d4ecf1}
+.f{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:13px;color:#bfe0e8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:var(--lag);border-color:#fff}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;padding:0 10px}
+select option{color:#0d1220}
+input[type=range]{width:220px;accent-color:var(--acc);height:44px}
+.pv{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:14px}
+.bar h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.note{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 136px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pass.best{border:2px solid var(--acc)}
+.main{padding:16px 16px 14px}
+.stub{border-left:2px dashed var(--line);padding:16px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;background:var(--lag2)}
+.al{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
+.al b{color:var(--ink);font-weight:600}
+.rt{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:8px;margin:8px 0 2px}
+.code{font:700 44px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}
+.rt svg{width:100%;height:18px;color:var(--mut)}
+.city{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:10px}
+.meta span{white-space:nowrap}
+.meter{height:6px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.best .meter i{background:var(--acc)}
+.price{font:700 27px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.was{font-size:13px;color:var(--mut);white-space:nowrap}
+.save{font:600 13px Inter,sans-serif;color:var(--ok);white-space:nowrap}
+.best .save{color:var(--acc)}
+.tag{align-self:flex-end;font:600 12px Inter,sans-serif;background:var(--acc);color:#fff;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.panel h3,.arch h3{margin:0 0 10px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+label.row{display:flex;gap:10px;align-items:center;min-height:44px}
+label.row input{width:20px;height:20px;accent-color:var(--lag)}
+input[type=email]{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mail{font-size:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mail .h{background:var(--lag2);padding:10px 14px;font-size:13px;color:var(--mut)}
+.mail .h b{color:var(--ink)}
+.mail .b{padding:14px}
+.mail .b p{margin:0 0 8px}
+.alt{background:var(--lag2)}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step p,.step ul{margin:0;font-size:15px}
+.step ul{padding-left:18px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;font-weight:600}
+.flow span{background:var(--lag);color:#fff;border-radius:22px;padding:8px 14px;white-space:nowrap}
+.flow i{color:var(--mut);font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.code{font-size:36px}.pass{grid-template-columns:minmax(0,1fr) 120px}input[type=range]{width:100%}.grp{width:100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){.pass{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>Business class last minute: zpáteční do <span id="lim"></span></h1>
+  <p class="lead" id="lead"></p>
+  <div class="f">
+   <div class="grp"><span>Odlet z</span><div class="chips" id="dep"></div></div>
+   <div class="grp"><span>Kam</span><select id="reg"></select></div>
+   <div class="grp"><span>Aerolinka</span><select id="air"></select></div>
+   <div class="grp"><span>Max. cena za osobu: <b class="pv" id="pv"></b></span><input type="range" id="max" min="20000" step="500"></div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="band">
+ <div class="wrap">
+  <div class="bar"><h2 id="cnt"></h2><span class="note" id="upd"></span></div>
+  <div class="grid" id="list"></div>
+  <p class="note" style="margin-top:18px">Ceny pocházejí z Google Flights v okamžiku hledání a rychle se mění. Před nákupem je ověřte kliknutím na nabídku.</p>
+ </div>
+</section>
+</main>
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const kc=n=>Math.round(n).toLocaleString('cs-CZ')+' Kč';
+const dd=s=>{const [y,m,d]=s.split('-');return `${+d}. ${+m}.`};
+const hm=m=>`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`;
+const ago=s=>{const h=Math.round((Date.now()-new Date(s))/36e5);return h<1?'právě teď':`před ${h} h`};
+const AP=D.origins,AL=D.airlines;
+const S={dep:new Set(Object.keys(AP)),reg:'',air:'',max:D.max};
+try{const s=JSON.parse(localStorage.getItem('bzl2')||'null');if(s){S.dep=new Set(s.dep);S.reg=s.reg;S.air=s.air;S.max=Math.min(s.max,D.max)}}catch(e){}
+$('lim').textContent=kc(D.max);
+$('lead').textContent=`${Object.values(AL).join(', ')} z ${Object.values(AP).join(', ')}. Jen lety tam nad 5 hodin, celá cesta v business.`;
+$('upd').textContent=`Aktualizováno ${new Date(D.updated).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})} · prohledáno ${D.searched} z ${D.combos} kombinací`;
+$('max').max=D.max;
+$('dep').innerHTML=Object.keys(AP).map(k=>`<button class="chip" data-k="${esc(k)}" title="${esc(AP[k])}">${esc(k)}</button>`).join('');
+$('reg').innerHTML='<option value="">Vše</option>'+D.regions.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
+$('air').innerHTML='<option value="">Všechny</option>'+Object.values(AL).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
+const line='<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="9" x2="100" y2="9" stroke="currentColor" stroke-dasharray="3 3"/></svg>';
+const render=()=>{
+ try{localStorage.setItem('bzl2',JSON.stringify({dep:[...S.dep],reg:S.reg,air:S.air,max:S.max}))}catch(e){}
+ document.querySelectorAll('#dep .chip').forEach(b=>b.setAttribute('aria-pressed',S.dep.has(b.dataset.k)));
+ $('reg').value=S.reg;$('air').value=S.air;$('max').value=S.max;$('pv').textContent=kc(S.max);
+ const L=D.offers.filter(o=>S.dep.has(o.from)&&(!S.reg||o.region==S.reg)&&(!S.air||o.airline.includes(S.air))&&o.price<=S.max).sort((a,b)=>a.price-b.price);
+ $('cnt').textContent=L.length?`${L.length} ${L.length==1?'nabídka':L.length<5?'nabídky':'nabídek'} právě teď`:'Žádná nabídka';
+ $('list').innerHTML=L.length?L.map((o,i)=>{const t=o.typical&&o.typical[1]?Math.round((o.typical[0]+o.typical[1])/2):0;const sv=t>o.price?Math.round((1-o.price/t)*100):0;return `<a class="pass${i?'':' best'}" href="${esc(o.link)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+  <div class="main">
+   <div class="al"><b>${esc(o.airline)}</b><span>Business · zpáteční</span></div>
+   <div class="rt"><span class="code">${esc(o.from)}</span>${line}<span class="code">${esc(o.to)}</span></div>
+   <div class="city"><span>${esc(AP[o.from]||o.from)}</span><span>${esc(o.city)}</span></div>
+   <div class="meta"><span>✈ ${esc(dd(o.out))} – ${esc(dd(o.ret))}</span><span>${esc(hm(o.minutes))} tam</span><span>${o.via_codes.length?'přes '+esc(o.via_codes.join(', ')):'přímý let'}</span></div>
+   <div class="meter"><i style="width:${Math.min(100,o.price/D.max*100)}%"></i></div>
+  </div>
+  <div class="stub">${i?'':'<span class="tag">Nejlevnější</span>'}<div><div class="price">${esc(kc(o.price))}</div>${t?`<div class="was">obvykle ${esc(kc(t))}</div>`:''}</div><div>${sv?`<div class="save">−${sv} %</div>`:''}<div class="note">${esc(ago(o.found))}</div></div></div>
+ </a>`}).join(''):'<div class="empty">Teď žádná nabídka nesplňuje podmínky. Hlídač hledá dál a pošle e-mail, jakmile něco najde.</div>';
+};
+$('dep').addEventListener('click',e=>{const k=e.target.closest('.chip')?.dataset.k;if(!k)return;S.dep.has(k)?S.dep.delete(k):S.dep.add(k);render()});
+$('reg').addEventListener('change',e=>{S.reg=e.target.value;render()});
+$('air').addEventListener('change',e=>{S.air=e.target.value;render()});
+$('max').addEventListener('input',e=>{S.max=+e.target.value;render()});
+render();
+}
+</script>
+</body>
+</html>
