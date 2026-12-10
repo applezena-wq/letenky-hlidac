@@ -1,0 +1,55 @@
+name: Hlídač letenek
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # každých 6 hodin (čas UTC)
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Jen poslat zkušební e-mail"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hlidac
+  cancel-in-progress: false
+
+jobs:
+  hledej:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zkušební e-mail
+        if: ${{ inputs.test_email }}
+        env:
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python hlidac.py --test-email
+      - name: Hledání letenek
+        if: ${{ !inputs.test_email }}
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python hlidac.py
+      - name: Uložit stav a přehled
+        if: ${{ !inputs.test_email }}
+        run: |
+          git config user.name "hlidac-bot"
+          git config user.email "hlidac-bot@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Aktualizace nabídek"
+          git push
